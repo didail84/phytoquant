@@ -1,0 +1,154 @@
+{
+ "entreprise": {
+  "nom": "La Compagnie des Forestiers",
+  "secteur": "Secteur Ressource en eau",
+  "adresse": "",
+  "cp_ville": "Lambesc",
+  "telephone": "",
+  "email": "",
+  "siret": "",
+  "logo": "",
+  "lat": 0.0,
+  "lon": 0.0
+ },
+ "chiffrage": {
+  "taux_horaire": 45.0,
+  "effectif": 3,
+  "heures_jour": 7.0,
+  "frais_generaux": 15.0,
+  "marge": 12.0,
+  "tva": 10.0,
+  "validite_jours": 90,
+  "acompte": 30.0
+ },
+ "engins": [
+  {
+   "nom": "Mini-pelle 5 t",
+   "prix_jour": 240.0,
+   "lots": [
+    "Terrassement",
+    "Gabions",
+    "Granulats",
+    "Épandage",
+    "Traitement",
+    "Prétraitement",
+    "Relevage"
+   ]
+  },
+  {
+   "nom": "Camion benne / porteur",
+   "prix_jour": 180.0,
+   "lots": [
+    "Terrassement",
+    "Granulats",
+    "Épandage"
+   ]
+  },
+  {
+   "nom": "Plaque vibrante",
+   "prix_jour": 35.0,
+   "lots": [
+    "Réseaux",
+    "Épandage"
+   ]
+  },
+  {
+   "nom": "Véhicule d'équipe + petit outillage",
+   "prix_jour": 60.0,
+   "lots": [
+    "*"
+   ]
+  }
+ ],
+ "distances": [
+  {
+   "de": "infiltration",
+   "a": "habitation",
+   "min": 5.0,
+   "texte": "Zone d'infiltration à 5 m minimum de l'habitation (DTU 64.1)"
+  },
+  {
+   "de": "infiltration",
+   "a": "limite",
+   "min": 3.0,
+   "texte": "Zone d'infiltration à 3 m minimum des limites de propriété"
+  },
+  {
+   "de": "infiltration",
+   "a": "arbre",
+   "min": 3.0,
+   "texte": "Zone d'infiltration à 3 m minimum des arbres et plantations"
+  },
+  {
+   "de": "tout",
+   "a": "captage",
+   "min": 35.0,
+   "texte": "Tout dispositif à 35 m minimum d'un captage d'eau destinée à la consommation humaine"
+  }
+ ],
+ "rouleaux_epdm": [
+  3.05,
+  4.57,
+  6.1,
+  7.62,
+  9.15,
+  12.2,
+  15.25
+ ],
+ "recouvrement_epdm": 0.15,
+ "rouleaux_geotextile": [
+  2.0,
+  4.0,
+  5.25
+ ],
+ "recouvrement_geotextile": 0.3,
+ "pertes_charge_m_par_m": 0.04,
+ "debit_pompe_m3h": 6.0,
+ "ia": {
+  "cle_gemini": "",
+  "modele": "gemini-3.8-flash"
+ },
+ "transport": {
+  "capacite_t": 19.0,
+  "cout_km": 2.2,
+  "forfait_rotation": 45.0,
+  "facteur_route": 1.3,
+  "distance_defaut_km": 25.0,
+  "choisir_moins_cher": true
+ },
+ "prix": {
+  "utiliser_lisses": false,
+  "hausse_annuelle": 3.0,
+  "mois_lissage": 12
+ },
+ "analyses": {
+  "DBO5": 35.0,
+  "DCO": 200.0,
+  "MES": 30.0
+ },
+ "everwin": {
+  "separateur": ";",
+  "colonnes": [
+   "ref",
+   "designation",
+   "quantite",
+   "unite",
+   "pu_ht",
+   "montant_ht",
+   "lot",
+   "affaire"
+  ]
+ },
+ "theme": "clair",
+ "maj": {
+  "verifier": true,
+  "depot": "didail84/phytoquant"
+ },
+ "terrain": {
+  "port": 8765
+ },
+ "rappel": {
+  "objet": "Entretien de votre installation d'assainissement",
+  "texte": "Bonjour {client},\n\nL'entretien de votre installation d'assainissement ({filiere}) à {commune} arrive à échéance le {date} ({type}).\nNous vous proposons de passer prochainement ; merci de nous indiquer vos disponibilités.\n\nCordialement,\n{entreprise}"
+ }
+}

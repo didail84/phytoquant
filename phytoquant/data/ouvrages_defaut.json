@@ -1,0 +1,123 @@
+{
+ "_lisez_moi": "Ouvrages composés d'EXEMPLE : quantités d'articles par unité d'ouvrage.",
+ "ouvrages": [
+  {
+   "code": "MUR_GABION",
+   "designation": "Mur en gabions plastique recyclé H 1,00 m",
+   "unite": "ml",
+   "temps_mo": 0.3,
+   "lot": "Ouvrages complémentaires",
+   "composants": [
+    {
+     "code": "TERR_DEBLAI",
+     "quantite": 0.3
+    },
+    {
+     "code": "GAB_MODULE",
+     "quantite": 1.0
+    },
+    {
+     "code": "GAB_PIERRE",
+     "quantite": 0.45
+    }
+   ]
+  },
+  {
+   "code": "TRANCHEE_EP",
+   "designation": "Tranchée d'épandage posée (DTU 64.1)",
+   "unite": "ml",
+   "temps_mo": 0.1,
+   "lot": "Ouvrages complémentaires",
+   "composants": [
+    {
+     "code": "TERR_DEBLAI",
+     "quantite": 0.35
+    },
+    {
+     "code": "G_1040",
+     "quantite": 0.225
+    },
+    {
+     "code": "TUYAU_EPANDAGE",
+     "quantite": 1.0
+    },
+    {
+     "code": "GEOTEX",
+     "quantite": 0.7
+    },
+    {
+     "code": "TERRE_REGALAGE",
+     "quantite": 0.2
+    }
+   ]
+  },
+  {
+   "code": "CLOTURE",
+   "designation": "Clôture de protection grillagée H 1,20 m",
+   "unite": "ml",
+   "temps_mo": 0.0,
+   "lot": "Ouvrages complémentaires",
+   "composants": [
+    {
+     "code": "CLOTURE_GRILLAGE",
+     "quantite": 1.0
+    }
+   ]
+  },
+  {
+   "code": "ENGAZONNEMENT",
+   "designation": "Remise en état et engazonnement",
+   "unite": "m²",
+   "temps_mo": 0.02,
+   "lot": "Ouvrages complémentaires",
+   "composants": [
+    {
+     "code": "TERRE_REGALAGE",
+     "quantite": 0.05
+    },
+    {
+     "code": "SEMENCES_GAZON",
+     "quantite": 0.035
+    }
+   ]
+  },
+  {
+   "code": "RACCORD_EP",
+   "designation": "Réseau eaux pluviales séparé PVC DN 100",
+   "unite": "ml",
+   "temps_mo": 0.05,
+   "lot": "Ouvrages complémentaires",
+   "composants": [
+    {
+     "code": "TERR_DEBLAI",
+     "quantite": 0.3
+    },
+    {
+     "code": "PVC_100",
+     "quantite": 1.05
+    },
+    {
+     "code": "G_SABLE_POSE",
+     "quantite": 0.1
+    }
+   ]
+  },
+  {
+   "code": "PLANT_BERGE",
+   "designation": "Plantation d'hélophytes en berge (4 u/m²)",
+   "unite": "m²",
+   "temps_mo": 0.0,
+   "lot": "Ouvrages complémentaires",
+   "composants": [
+    {
+     "code": "PLANTE_HELO",
+     "quantite": 4.0
+    },
+    {
+     "code": "PAILLAGE",
+     "quantite": 1.0
+    }
+   ]
+  }
+ ]
+}

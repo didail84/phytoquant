@@ -1,0 +1,87 @@
+{
+ "_lisez_moi": "Fournisseurs à compléter : adresse puis bouton Localiser pour calculer les distances.",
+ "fournisseurs": [
+  {
+   "nom": "Carrière",
+   "categorie": "Granulats",
+   "adresse": "",
+   "commune": "",
+   "lat": 0.0,
+   "lon": 0.0,
+   "transport_inclus": false
+  },
+  {
+   "nom": "Négoce PVC",
+   "categorie": "Réseaux",
+   "adresse": "",
+   "commune": "",
+   "lat": 0.0,
+   "lon": 0.0,
+   "transport_inclus": false
+  },
+  {
+   "nom": "Fournisseur étanchéité",
+   "categorie": "Étanchéité",
+   "adresse": "",
+   "commune": "",
+   "lat": 0.0,
+   "lon": 0.0,
+   "transport_inclus": false
+  },
+  {
+   "nom": "Fabricant gabions",
+   "categorie": "Gabions",
+   "adresse": "",
+   "commune": "",
+   "lat": 0.0,
+   "lon": 0.0,
+   "transport_inclus": false
+  },
+  {
+   "nom": "Pépinière",
+   "categorie": "Plantation",
+   "adresse": "",
+   "commune": "",
+   "lat": 0.0,
+   "lon": 0.0,
+   "transport_inclus": false
+  },
+  {
+   "nom": "Négoce",
+   "categorie": "Divers",
+   "adresse": "",
+   "commune": "",
+   "lat": 0.0,
+   "lon": 0.0,
+   "transport_inclus": false
+  },
+  {
+   "nom": "Fabricant filière",
+   "categorie": "Équipements",
+   "adresse": "",
+   "commune": "",
+   "lat": 0.0,
+   "lon": 0.0,
+   "transport_inclus": false
+  },
+  {
+   "nom": "Électricité",
+   "categorie": "Électricité",
+   "adresse": "",
+   "commune": "",
+   "lat": 0.0,
+   "lon": 0.0,
+   "transport_inclus": false
+  },
+  {
+   "nom": "Décharge / carrière",
+   "categorie": "Évacuation",
+   "adresse": "",
+   "commune": "",
+   "lat": 0.0,
+   "lon": 0.0,
+   "transport_inclus": false
+  }
+ ],
+ "offres": []
+}

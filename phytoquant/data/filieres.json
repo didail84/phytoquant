@@ -1,0 +1,579 @@
+{
+  "_lisez_moi": "Données des filières agréées. Vous pouvez modifier ce fichier (épaisseurs, densités, surfaces) puis relancer PhytoQuant. ok=true : valeur issue de la fiche d'agrément ; ok=false : hypothèse à confirmer.",
+  "aq_fvfh": {
+    "nom": "Aquatiris — Jardi-Assainissement FV + FH",
+    "marque": "aquatiris",
+    "source": "Avis d'agrément 2011-022 modifié (JO 2018) — Guide Jardi-Assainissement 2 à 20 EH (fév. 2018)",
+    "modeles": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "fv": {
+      "type": "par_eh",
+      "valeur": 2.0
+    },
+    "fh": {
+      "type": "par_eh",
+      "valeur": 2.0
+    },
+    "lits_fv": 2,
+    "couches_fv": [
+      {
+        "nom": "Sable siliceux lavé",
+        "granulo": "0/4 · D10 0,31–0,38 mm",
+        "ep": 0.1,
+        "dens": 1.6,
+        "ok": true,
+        "code": "G_SABLE04"
+      },
+      {
+        "nom": "Gravillons",
+        "granulo": "4/8",
+        "ep": 0.3,
+        "dens": 1.55,
+        "ok": true,
+        "code": "G_48"
+      },
+      {
+        "nom": "Graviers drainants",
+        "granulo": "10/20",
+        "ep": 0.2,
+        "dens": 1.5,
+        "ok": true,
+        "code": "G_1020"
+      }
+    ],
+    "revanche_fv": 0.2,
+    "couches_fh": [
+      {
+        "nom": "Gravillons",
+        "granulo": "4/8",
+        "ep": 0.6,
+        "dens": 1.55,
+        "ok": false,
+        "code": "G_48"
+      }
+    ],
+    "revanche_fh": 0.1,
+    "fh_confirme": false,
+    "pouzzolane": false,
+    "chasse_a_partir_de": 12,
+    "famille": "phyto",
+    "agrement": "2011-022 modifié",
+    "curage_annees": 10,
+    "description": "Filtre planté de roseaux à écoulement vertical en deux lits alternés suivi d'un filtre planté à écoulement horizontal. Les eaux usées brutes sont admises sans fosse préalable ; les dépôts humifiés sont curés environ tous les 10 ans.",
+    "entretien": [
+      "Faucardage annuel des roseaux (automne/hiver)",
+      "Alternance hebdomadaire des lits du filtre vertical",
+      "Contrôle des regards et du répartiteur",
+      "Curage des dépôts du filtre vertical quand ils atteignent 10 cm (environ tous les 10 ans)"
+    ]
+  },
+  "aq_fv": {
+    "nom": "Aquatiris — Jardi-Assainissement FV seul",
+    "marque": "aquatiris",
+    "source": "Guide Jardi-Assainissement FV 2 à 20 EH (fév. 2018)",
+    "modeles": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "fv": {
+      "type": "par_eh",
+      "valeur": 2.0
+    },
+    "fh": null,
+    "lits_fv": 2,
+    "couches_fv": [
+      {
+        "nom": "Sable siliceux lavé",
+        "granulo": "0/4 · D10 0,31–0,38 mm",
+        "ep": 0.1,
+        "dens": 1.6,
+        "ok": true,
+        "code": "G_SABLE04"
+      },
+      {
+        "nom": "Gravillons",
+        "granulo": "4/8",
+        "ep": 0.3,
+        "dens": 1.55,
+        "ok": true,
+        "code": "G_48"
+      },
+      {
+        "nom": "Graviers drainants",
+        "granulo": "10/20",
+        "ep": 0.2,
+        "dens": 1.5,
+        "ok": true,
+        "code": "G_1020"
+      }
+    ],
+    "revanche_fv": 0.2,
+    "pouzzolane": false,
+    "chasse_a_partir_de": 12,
+    "famille": "phyto",
+    "agrement": "2011-022 modifié",
+    "curage_annees": 10,
+    "description": "Filtre planté de roseaux à écoulement vertical en deux lits alternés. Les eaux usées brutes sont admises sans fosse préalable ; les dépôts humifiés sont curés environ tous les 10 ans.",
+    "entretien": [
+      "Faucardage annuel des roseaux (automne/hiver)",
+      "Alternance hebdomadaire des lits du filtre vertical",
+      "Contrôle des regards et du répartiteur",
+      "Curage des dépôts du filtre vertical quand ils atteignent 10 cm (environ tous les 10 ans)"
+    ]
+  },
+  "phyto": {
+    "nom": "InphytO (ex-BlueSET) — Phytostation FV + FH",
+    "marque": "inphyto",
+    "source": "Guide d'utilisation Phytostation 3 à 18 EH (oct. 2018)",
+    "modeles": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16,
+      18
+    ],
+    "fv": {
+      "type": "table",
+      "valeurs": {
+        "3": 5.1,
+        "4": 6.9,
+        "5": 8.7,
+        "6": 10.0,
+        "8": 13.8,
+        "10": 17.4,
+        "12": 20.1,
+        "16": 27.0,
+        "18": 29.7
+      }
+    },
+    "fh": {
+      "type": "table",
+      "valeurs": {
+        "3": 3.9,
+        "4": 5.2,
+        "5": 6.5,
+        "6": 8.0,
+        "8": 10.4,
+        "10": 13.0,
+        "12": 16.0,
+        "16": 20.8,
+        "18": 24.0
+      }
+    },
+    "lits_fv": 1,
+    "couches_fv": [
+      {
+        "nom": "Gravier",
+        "granulo": "4/10",
+        "ep": 0.4,
+        "dens": 1.55,
+        "ok": true,
+        "code": "G_410"
+      },
+      {
+        "nom": "Gravier",
+        "granulo": "16/22",
+        "ep": 0.15,
+        "dens": 1.5,
+        "ok": true,
+        "code": "G_1622"
+      },
+      {
+        "nom": "Gravier",
+        "granulo": "20/31,5",
+        "ep": 0.15,
+        "dens": 1.5,
+        "ok": true,
+        "code": "G_2031"
+      }
+    ],
+    "revanche_fv": 0.3,
+    "couches_fh": [
+      {
+        "nom": "Gravier",
+        "granulo": "4/10",
+        "ep": 0.5,
+        "dens": 1.55,
+        "ok": true,
+        "code": "G_410"
+      }
+    ],
+    "revanche_fh": 0.1,
+    "fh_confirme": true,
+    "pouzzolane": true,
+    "densite_pouzzolane": 0.95,
+    "famille": "phyto",
+    "agrement": "voir guide Phytostation 2018",
+    "curage_annees": 10,
+    "description": "Filtre planté vertical suivi d'un filtre planté horizontal avec bande de pouzzolane en sortie et régulation de niveau.",
+    "entretien": [
+      "Faucardage annuel",
+      "Contrôle des points d'alimentation et du regard de régulation",
+      "Curage du filtre vertical selon accumulation"
+    ],
+    "code_pouzzolane": "G_POUZ"
+  },
+  "fte_epandage": {
+    "nom": "Fosse toutes eaux + tranchées d'épandage (DTU 64.1)",
+    "famille": "fte_epandage",
+    "marque": "dtu",
+    "source": "Arrêté du 7 septembre 2009 modifié — NF DTU 64.1 (août 2013)",
+    "agrement": "filière traditionnelle",
+    "modeles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "curage_annees": 4,
+    "description": "Prétraitement en fosse toutes eaux puis traitement et infiltration dans le sol en place par tranchées d'épandage à faible profondeur.",
+    "entretien": [
+      "Vidange de la fosse quand les boues atteignent 50 % du volume utile (environ tous les 4 ans)",
+      "Contrôle du préfiltre et de la ventilation",
+      "Contrôle des regards de répartition et de bouclage"
+    ]
+  },
+  "fte_fsnd": {
+    "famille": "fte_fs",
+    "marque": "dtu",
+    "source": "NF DTU 64.1 (août 2013) — fiches SPANC/SATESE",
+    "agrement": "filière traditionnelle",
+    "modeles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "curage_annees": 4,
+    "largeur": 5.0,
+    "surface_min": 20.0,
+    "surface_par_pp": 5.0,
+    "entretien": [
+      "Vidange de la fosse toutes eaux (environ tous les 4 ans)",
+      "Contrôle des regards de répartition et de bouclage",
+      "Ne pas planter d'arbres à moins de 3 m"
+    ],
+    "nom": "Fosse toutes eaux + filtre à sable vertical non drainé",
+    "draine": false,
+    "description": "Prétraitement en fosse toutes eaux puis traitement dans un massif de sable rapporté de 0,70 m ; les eaux traitées s'infiltrent dans le sol sous le filtre."
+  },
+  "fte_fsd": {
+    "famille": "fte_fs",
+    "marque": "dtu",
+    "source": "NF DTU 64.1 (août 2013) — fiches SPANC/SATESE",
+    "agrement": "filière traditionnelle",
+    "modeles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "curage_annees": 4,
+    "largeur": 5.0,
+    "surface_min": 20.0,
+    "surface_par_pp": 5.0,
+    "entretien": [
+      "Vidange de la fosse toutes eaux (environ tous les 4 ans)",
+      "Contrôle des regards de répartition et de bouclage",
+      "Ne pas planter d'arbres à moins de 3 m"
+    ],
+    "nom": "Fosse toutes eaux + filtre à sable vertical drainé",
+    "draine": true,
+    "description": "Prétraitement en fosse toutes eaux puis traitement dans un massif de sable de 0,70 m ; les eaux traitées sont collectées par des drains et rejetées vers un exutoire."
+  },
+  "fte_tertre": {
+    "famille": "fte_tertre",
+    "marque": "dtu",
+    "source": "NF DTU 64.1 (août 2013) — fiches SPANC/SATESE",
+    "agrement": "filière traditionnelle",
+    "modeles": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "curage_annees": 4,
+    "largeur": 5.0,
+    "surface_min": 20.0,
+    "surface_par_pp": 5.0,
+    "entretien": [
+      "Vidange de la fosse toutes eaux (environ tous les 4 ans)",
+      "Contrôle des regards de répartition et de bouclage",
+      "Ne pas planter d'arbres à moins de 3 m"
+    ],
+    "nom": "Fosse toutes eaux + tertre d'infiltration",
+    "base_permeable": 60.0,
+    "base_permeable_par_pp": 10.0,
+    "base_peu_permeable": 80.0,
+    "base_peu_permeable_par_pp": 20.0,
+    "description": "Prétraitement en fosse toutes eaux puis massif de sable hors sol alimenté en général par un poste de relevage ; les eaux traitées s'infiltrent à la base du tertre.",
+    "base_permeable_5": 70.0,
+    "base_peu_permeable_5": 90.0
+  },
+  "microstation": {
+    "nom": "Micro-station agréée (générique)",
+    "famille": "microstation",
+    "marque": "generique",
+    "source": "Avis d'agrément du modèle retenu (à saisir)",
+    "agrement": "à préciser selon le fabricant",
+    "modeles": [
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+    ],
+    "curage_annees": 2,
+    "dimensions": {
+      "4": [
+        2.4,
+        1.3
+      ],
+      "5": [
+        2.6,
+        1.4
+      ],
+      "6": [
+        2.9,
+        1.5
+      ],
+      "8": [
+        3.4,
+        1.6
+      ],
+      "10": [
+        3.9,
+        1.8
+      ],
+      "12": [
+        4.5,
+        1.9
+      ],
+      "15": [
+        5.2,
+        2.0
+      ],
+      "20": [
+        6.0,
+        2.2
+      ]
+    },
+    "description": "Traitement par cultures libres ou fixées dans une cuve compacte enterrée, avec aération électrique. Données dimensionnelles génériques à remplacer par la fiche du modèle choisi.",
+    "entretien": [
+      "Contrat d'entretien obligatoire selon l'agrément",
+      "Vidange des boues selon la notice (souvent 1 à 2 ans)",
+      "Contrôle du surpresseur et de l'alarme"
+    ]
+  },
+  "collectif_fpr": {
+    "nom": "Collectif — filtres plantés de roseaux 2 étages (> 20 EH)",
+    "famille": "collectif",
+    "marque": "collectif",
+    "source": "Recommandations Irstea/INRAE et Epnac — valeurs approximatives à confirmer par le bureau d'études",
+    "agrement": "arrêté du 21 juillet 2015",
+    "modeles": null,
+    "curage_annees": 12,
+    "fv": {
+      "type": "par_eh",
+      "valeur": 1.2
+    },
+    "fh": {
+      "type": "par_eh",
+      "valeur": 0.8
+    },
+    "lits_fv": 3,
+    "lits_fh": 2,
+    "couches_fv": [
+      {
+        "nom": "Gravier fin",
+        "granulo": "2/6",
+        "ep": 0.4,
+        "dens": 1.55,
+        "ok": false,
+        "code": "G_26"
+      },
+      {
+        "nom": "Gravier de transition",
+        "granulo": "5/15",
+        "ep": 0.15,
+        "dens": 1.5,
+        "ok": false,
+        "code": "G_515"
+      },
+      {
+        "nom": "Gravier drainant",
+        "granulo": "20/40",
+        "ep": 0.15,
+        "dens": 1.5,
+        "ok": false,
+        "code": "G_2040"
+      }
+    ],
+    "revanche_fv": 0.5,
+    "couches_fh": [
+      {
+        "nom": "Sable lavé",
+        "granulo": "0/4 · d10 0,25–0,40 mm",
+        "ep": 0.3,
+        "dens": 1.6,
+        "ok": false,
+        "code": "G_SABLE04"
+      },
+      {
+        "nom": "Gravier de transition",
+        "granulo": "3/10",
+        "ep": 0.15,
+        "dens": 1.55,
+        "ok": false,
+        "code": "G_310"
+      },
+      {
+        "nom": "Gravier drainant",
+        "granulo": "20/40",
+        "ep": 0.15,
+        "dens": 1.5,
+        "ok": false,
+        "code": "G_2040"
+      }
+    ],
+    "revanche_fh": 0.2,
+    "fh_confirme": false,
+    "pouzzolane": false,
+    "plantes_m2": 4,
+    "charge_hydro_max": 0.37,
+    "charge_dco_max": 300,
+    "description": "Deux étages de filtres plantés de roseaux à écoulement vertical alimentés par bâchées : 1er étage en 3 lits sur eaux brutes dégrillées, 2e étage en 2 lits.",
+    "entretien": [
+      "Alternance des lits (environ 3,5 jours d'alimentation, 7 jours de repos)",
+      "Faucardage annuel",
+      "Curage du 1er étage tous les 10 à 15 ans",
+      "Autosurveillance selon l'arrêté du 21 juillet 2015"
+    ]
+  },
+  "_couches_dtu": {
+    "fs": [
+      {
+        "nom": "Graviers lavés",
+        "granulo": "10/40",
+        "ep": 0.2,
+        "dens": 1.5,
+        "ok": true,
+        "code": "G_1040"
+      },
+      {
+        "nom": "Sable siliceux lavé",
+        "granulo": "0/4 · courbe P1-2 DTU 64.1",
+        "ep": 0.7,
+        "dens": 1.6,
+        "ok": true,
+        "code": "G_SABLE_FS"
+      }
+    ],
+    "fs_drainage": {
+      "nom": "Graviers lavés (drainage)",
+      "granulo": "10/40",
+      "ep": 0.1,
+      "dens": 1.5,
+      "ok": true,
+      "code": "G_1040"
+    },
+    "terre": 0.2
+  }
+}

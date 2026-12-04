@@ -1,0 +1,33 @@
+PHYTOQUANT 3.0.0 - quantitatif et chiffrage des filières d'assainissement
+=========================================================================
+
+1. INSTALLER (une fois par ordinateur)
+   - Installer Python 3.12 : https://www.python.org/downloads/
+     Windows : cocher "Add python.exe to PATH" pendant l'installation.
+     Mac (macOS 12 Monterey) : prendre le paquet .pkg "macOS 64-bit universal2".
+   - Dézipper PhytoQuant-installation.zip dans Documents.
+   - Windows : double-clic sur Installer_Windows.bat
+     (si "Windows a protégé votre ordinateur" : Informations complémentaires > Exécuter quand même).
+     Un raccourci PhytoQuant arrive sur le Bureau.
+   - Mac : clic droit sur le dossier PhytoQuant > Nouveau terminal au dossier,
+     taper : bash Installer_Mac.command   puis Entrée.
+     PhytoQuant arrive dans le dossier Applications de votre compte.
+   - Mise à jour : remplacer l'ancien dossier par le nouveau et relancer l'installateur.
+     Vos prix, réglages, parc et projets sont conservés.
+
+2. PREMIERS RÉGLAGES (page Réglages)
+   - Entreprise : nom, adresse, SIRET, logo, taux horaire, marge, TVA.
+   - "Localiser l'entreprise" (départ des tournées et du transport).
+   - Clé Gemini : lien "Obtenir une clé gratuite", coller la clé, "Tester la clé".
+   - Camion : charge, coût au km, forfait. Puis "Enregistrer les réglages".
+   - Page "Prix et ouvrages" : vos prix, puis vos fournisseurs ("Localiser").
+
+3. OÙ SONT MES DONNÉES
+   - Mac : ~/Library/Application Support/PhytoQuant
+   - Windows : %APPDATA%\PhytoQuant
+   - Menu Aide > Ouvrir le dossier de mes données. Copie automatique chaque jour
+     dans le sous-dossier "sauvegardes".
+   - Réglages > Sauvegarde > Exporter : un seul fichier, à ouvrir aussi dans la page
+     Claude PhytoQuant (consultation depuis le PC de travail sans rien installer).
+
+Détails complets : LISEZ-MOI.md
