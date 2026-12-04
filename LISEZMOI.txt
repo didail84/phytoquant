@@ -1,4 +1,6 @@
-PHYTOQUANT 3.0.0 - quantitatif et chiffrage des filières d'assainissement
+PHYTOQUANT 3.1.0 - quantitatif et chiffrage des filières d'assainissement
+
+Nouveau en 3.1.0 : menu Fichier › « Envoyer le chiffrage vers Roseau Gestion » (quantités, prix d’achat et heures repris par l’import des métrés de Roseau Gestion) ; client et chantier partagés avec les autres logiciels (base commune) ; erreurs imprévues notées et signalables sur GitHub en un clic.
 =========================================================================
 
 1. INSTALLER (une fois par ordinateur)

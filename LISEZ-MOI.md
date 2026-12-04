@@ -1,4 +1,6 @@
-# PhytoQuant — version 3.0.0
+# PhytoQuant — version 3.1.0
+
+Nouveau en 3.1.0 : menu Fichier › « Envoyer le chiffrage vers Roseau Gestion » (quantités, prix d’achat et heures repris par l’import des métrés de Roseau Gestion) ; client et chantier partagés avec les autres logiciels (base commune) ; erreurs imprévues notées et signalables sur GitHub en un clic.
 
 Logiciel de quantitatif, chiffrage et dossiers pour l'assainissement, sur Mac et Windows 11 :
 
