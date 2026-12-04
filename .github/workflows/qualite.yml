@@ -1,0 +1,42 @@
+# Banc d'essai à chaque modification ; kit PhytoQuant-installation.zip joint à chaque release.
+name: Contrôle qualité et kit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  banc-essai:
+    runs-on: ubuntu-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Bibliothèques système pour Qt sans écran
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+      - run: pip install -r requirements.txt pytest
+      - name: Banc d'essai (un seul test faux bloque la version)
+        run: python -m pytest -q tests
+  kit:
+    needs: banc-essai
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: PhytoQuant}
+      - name: Fabriquer le kit
+        run: |
+          rm -rf PhytoQuant/.git PhytoQuant/.github
+          zip -qr PhytoQuant-installation.zip PhytoQuant
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: PhytoQuant-installation.zip

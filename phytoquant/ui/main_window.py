@@ -18,7 +18,7 @@ from PySide6.QtPrintSupport import QPrinter
 from .. import __version__
 from ..engine.calcul import Parametres, calculer, fr, HYPOTHESES, Resultat, FILIERES
 from ..engine.chiffrage import chiffrer, comparer
-from ..engine import export, reglages as REG, marches as MA, ia as IA, porchet as PO, maj as MAJ, sauvegarde as SV, suivi as SU
+from ..engine import export, reglages as REG, marches as MA, ia as IA, porchet as PO, maj as MAJ, sauvegarde as SV, suivi as SU, socle as SOCLE
 from .formulaire import Formulaire
 from .plan import EditeurPlan
 from .profil import VueProfil
@@ -278,6 +278,7 @@ class FenetrePrincipale(QMainWindow):
         mf.addAction(self._action("Bons de commande PDF…", self.exporter_bons, None, tb))
         mf.addAction(self._action("Rapport de chantier PDF…", self.exporter_pdf, "Ctrl+P", tb))
         mf.addAction(self._action("Exporter en Excel…", self.exporter_excel, "Ctrl+E", tb))
+        mf.addAction(self._action("Envoyer le chiffrage vers Roseau Gestion…", self.exporter_lot))
         mf.addAction(self._action("Exporter le plan (image)…", self.exporter_png))
         mf.addAction(self._action("Exporter le plan (DXF)…", self.editeur.exporter_dxf))
         mf.addSeparator()
@@ -657,6 +658,27 @@ class FenetrePrincipale(QMainWindow):
             except Exception as ex:
                 QMessageBox.warning(self, "PhytoQuant", f"Export Excel impossible.\n{ex}")
 
+    def exporter_lot(self):
+        """Lot d'échange « didail-lot » : Roseau Gestion › Devis › Importer des métrés."""
+        if not getattr(self, "ch", None):
+            QMessageBox.information(self, "PhytoQuant", "Faites d'abord le chiffrage (onglet Chiffrage).")
+            return
+        chemin = self._demander("Envoyer vers Roseau Gestion", ".json", "Lot pour Roseau Gestion (*.json)", "_lot")
+        if not chemin:
+            return
+        try:
+            doc = SOCLE.export_lot(self.ch, self.r, chemin)
+            try:
+                SOCLE.partager_projet(self._parametres())
+            except Exception:  # noqa: BLE001 — la base commune est un plus, jamais un blocage
+                pass
+            n = sum(len(l["lignes"]) for l in doc["lots"])
+            self.statusBar().showMessage(f"Lot pour Roseau Gestion : {chemin}")
+            QMessageBox.information(self, "PhytoQuant", f"{n} ligne(s) enregistrée(s) dans :\n{chemin}\n\nDans Roseau Gestion : ouvrez le devis, puis « Importer des métrés » et choisissez ce fichier. "
+                                    "Les quantités, les prix d'achat et les heures sont repris.")
+        except Exception as ex:
+            QMessageBox.warning(self, "PhytoQuant", f"Export impossible.\n{ex}")
+
     def exporter_png(self):
         chemin = self._demander("Exporter le plan", ".png", "Image PNG (*.png)", "_plan")
         if chemin:
@@ -834,6 +856,11 @@ def lancer(argv=None):
     appliquer_palette(app)
     app.setStyleSheet(QSS)
     app.setWindowIcon(icone_app())
+    def _prevenir(e):
+        if QMessageBox.question(None, "PhytoQuant", "Une erreur imprévue s'est produite ; elle a été notée.\n\n" + e["message"][:300]
+                                + "\n\nLa signaler sur GitHub (page pré-remplie) ?") == QMessageBox.Yes:
+            QDesktopServices.openUrl(QUrl(SOCLE.lien_github(e)))
+    SOCLE.installer_plantages(REG.dossier_utilisateur(), __version__, _prevenir)
     w = FenetrePrincipale()
     if len(argv) > 1 and argv[1].lower().endswith(".phyto"):
         w.ouvrir_fichier(argv[1])
