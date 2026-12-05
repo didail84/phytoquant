@@ -278,7 +278,8 @@ class FenetrePrincipale(QMainWindow):
         mf.addAction(self._action("Bons de commande PDF…", self.exporter_bons, None, tb))
         mf.addAction(self._action("Rapport de chantier PDF…", self.exporter_pdf, "Ctrl+P", tb))
         mf.addAction(self._action("Exporter en Excel…", self.exporter_excel, "Ctrl+E", tb))
-        mf.addAction(self._action("Envoyer le chiffrage vers Roseau Gestion…", self.exporter_lot))
+        mf.addAction(self._action("Envoyer le chiffrage vers Roseau Gestion", self.envoyer_lot))
+        mf.addAction(self._action("Enregistrer le lot pour Roseau Gestion (fichier)…", self.exporter_lot))
         mf.addAction(self._action("Exporter le plan (image)…", self.exporter_png))
         mf.addAction(self._action("Exporter le plan (DXF)…", self.editeur.exporter_dxf))
         mf.addSeparator()
@@ -658,6 +659,29 @@ class FenetrePrincipale(QMainWindow):
             except Exception as ex:
                 QMessageBox.warning(self, "PhytoQuant", f"Export Excel impossible.\n{ex}")
 
+    def envoyer_lot(self):
+        """Socle 3.0 : le chiffrage part directement dans la boîte de Roseau Gestion, qui ouvre « Importer des métrés »."""
+        if not getattr(self, "ch", None):
+            QMessageBox.information(self, "PhytoQuant", "Faites d'abord le chiffrage (onglet Chiffrage).")
+            return
+        try:
+            p = self._parametres()
+            doc = SOCLE.lot_depuis_chiffrage(self.ch, self.r)
+            doc["chantier"] = " ".join(x for x in [p.reference, p.client, p.commune] if x) or doc.get("titre", "")
+            doc["titre"] = doc["chantier"] or "Phyto-épuration"
+            SOCLE.deposer("Roseau Gestion", doc)
+            try:
+                SOCLE.partager_projet(p)
+            except Exception:  # noqa: BLE001
+                pass
+            ouvert = SOCLE.ouvrir_logiciel("Roseau Gestion")
+            n = sum(len(l["lignes"]) for l in doc["lots"])
+            QMessageBox.information(self, "PhytoQuant", f"{n} ligne(s) envoyée(s) à Roseau Gestion.\n\n"
+                                    + ("Roseau Gestion s'ouvre et propose de créer le devis." if ouvert else
+                                       "Ouvrez Roseau Gestion : il propose de créer le devis dès son ouverture (ou dans les 20 secondes s'il est déjà ouvert)."))
+        except Exception as ex:
+            QMessageBox.warning(self, "PhytoQuant", f"Envoi impossible.\n{ex}")
+
     def exporter_lot(self):
         """Lot d'échange « didail-lot » : Roseau Gestion › Devis › Importer des métrés."""
         if not getattr(self, "ch", None):
@@ -861,6 +885,10 @@ def lancer(argv=None):
                                 + "\n\nLa signaler sur GitHub (page pré-remplie) ?") == QMessageBox.Yes:
             QDesktopServices.openUrl(QUrl(SOCLE.lien_github(e)))
     SOCLE.installer_plantages(REG.dossier_utilisateur(), __version__, _prevenir)
+    try:  # socle 3.0 : inscription dans le Carrefour (les autres logiciels peuvent ouvrir PhytoQuant)
+        SOCLE.inscrire(__version__)
+    except Exception:  # noqa: BLE001
+        pass
     w = FenetrePrincipale()
     if len(argv) > 1 and argv[1].lower().endswith(".phyto"):
         w.ouvrir_fichier(argv[1])

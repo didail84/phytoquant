@@ -26,6 +26,8 @@ Suite **Chantier**. Dépôt : `didail84/phytoquant`.
 
 ## Historique
 
+- 2026-12-05 — **3.2.0** : socle 3.0 (Carrefour) — envoi direct du chiffrage dans la boîte de Roseau Gestion, inscription dans le registre des logiciels, activité ; « Enregistrer le lot (fichier) » conservé.
+
 - 2026-12-04 — **3.1.0** : socle Python (envoi vers Roseau Gestion, base commune, plantages), banc d’essai sur GitHub, kit joint aux releases.
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.

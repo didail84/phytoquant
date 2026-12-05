@@ -84,3 +84,17 @@ def test_plantage_note_et_regroupe():
     liste = json.loads((d / "plantages.json").read_text(encoding="utf-8"))
     assert len(liste) == 1 and liste[0]["fois"] == 2
     assert socle.lien_github(e).startswith("https://github.com/didail84/phytoquant/issues/new?title=%5BPlantage%5D")
+
+
+def test_carrefour_inscription_envoi_activite():
+    """Socle 3.0 : registre des logiciels, envoi dans la boîte de Roseau Gestion, activité."""
+    r = socle.inscrire("3.2.0")
+    assert r["logiciels"]["PhytoQuant"]["version"] == "3.2.0" and r["logiciels"]["PhytoQuant"]["socle"] == "3.0.0"
+    lot = {"format": "didail-lot", "source": "PhytoQuant", "titre": "Saignon", "chantier": "Saignon",
+           "lots": [{"titre": "Filtre", "lignes": [{"designation": "Gravier 2/6", "unite": "t", "qte": 12.5, "achat": 28}]}]}
+    f = socle.deposer("Roseau Gestion", lot)
+    assert f.parent.name == "Roseau_Gestion" and f.parent.parent.name == "Boite"
+    c = json.loads(f.read_text(encoding="utf-8"))
+    assert c["de"] == "PhytoQuant" and c["pour"] == "Roseau Gestion" and c["lots"][0]["lignes"][0]["qte"] == 12.5
+    act = json.loads((socle.dossier_didail() / "activite.json").read_text(encoding="utf-8"))["activite"]
+    assert act[0]["titre"].startswith("Envoyé vers Roseau Gestion") and act[0]["chantier"] == "Saignon"
