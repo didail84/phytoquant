@@ -1,0 +1,19 @@
+{
+  "logiciel": "PhytoQuant",
+  "fenetre": "phytoquant.ui.main_window:FenetrePrincipale",
+  "env": {
+    "PHYTOQUANT_DATA": "{tmp}/phytoquant"
+  },
+  "bancs": [
+    "python -m pytest -q tests"
+  ],
+  "mutation": {
+    "fichiers": [
+      "phytoquant/engine/calcul.py"
+    ],
+    "commande": "python -m pytest -q -x tests/test_calcul.py",
+    "mutants": 30,
+    "seuil": 0.0,
+    "objectif": 0.7
+  }
+}
