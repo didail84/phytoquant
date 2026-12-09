@@ -41,7 +41,7 @@ jobs:
         run: |
           rm -rf PhytoQuant/.git PhytoQuant/.github
           zip -qr PhytoQuant-installation.zip PhytoQuant
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: PhytoQuant ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
           body_path: PhytoQuant/NOTES-VERSION.md
