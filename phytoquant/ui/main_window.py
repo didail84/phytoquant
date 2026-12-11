@@ -251,6 +251,10 @@ class FenetrePrincipale(QMainWindow):
         self.nav.setCurrentRow(0)
         self.setCentralWidget(racine)
         self.statusBar().showMessage("Prêt")
+        mention = QLabel(SOCLE.MENTION)
+        mention.setObjectName("mention")
+        mention.setStyleSheet("font-size:11px; font-weight:600; padding:0 8px;")
+        self.statusBar().addPermanentWidget(mention)
 
     def _action(self, texte, slot, raccourci=None, barre=None):
         a = QAction(texte, self)
@@ -860,7 +864,8 @@ class FenetrePrincipale(QMainWindow):
                           "filières d'assainissement : filtres plantés agréés Aquatiris et InphytO, filières DTU 64.1, "
                           "micro-stations et collectif (filtres plantés 2 étages).<br><br>Vos données (prix, réglages, parc) "
                           f"sont dans : {REG.dossier_utilisateur()}<br><br>Les quantités et prix sont indicatifs : vérifiez-les "
-                          "avec les guides de pose des fabricants, l'étude de sol et le SPANC.")
+                          "avec les guides de pose des fabricants, l'étude de sol et le SPANC."
+                          f"<br><br><b>{SOCLE.MENTION}</b>")
 
     def closeEvent(self, e):
         if self._confirmer_abandon():

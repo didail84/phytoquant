@@ -27,3 +27,14 @@ def test_fenetre_et_export_lot(monkeypatch):
     assert f.exists() and '"didail-lot"' in f.read_text(encoding="utf-8")
     w.close()
     app.processEvents()
+
+
+def test_mention_de_propriete_en_bas_de_la_fenetre():
+    from phytoquant.ui import main_window as MW
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    w = MW.FenetrePrincipale()
+    lab = w.statusBar().findChild(QtWidgets.QLabel, "mention")
+    assert lab is not None
+    assert lab.text() == "© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite."
+    w.close()
+    app.processEvents()
