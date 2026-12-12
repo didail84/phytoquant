@@ -1,7 +1,18 @@
-## PhytoQuant 3.2.0
+## PhytoQuant 3.3.0
+
+### Partager (socle 3.3)
+- Menu « Partager » : envoyer l’écran par WhatsApp ou par mail, avec le PDF joint (brouillon Outlook avec pièce jointe sous Windows) ; contacts communs à tous les logiciels.
+- Imprimer l’écran avec en-tête, date et la mention © DIDIER BELTRAN en pied de page ; enregistrer l’écran en PDF.
+- Numériser un document : scanner de l’ordinateur (repéré tout seul quand il est enregistré), photo ou PDF ; plusieurs pages réunies en un PDF.
+- Documents et photos rangés par dossier (Documents › Didail › Pièces jointes).
 
 ### Propriété
-- Mention en bas de la fenêtre et dans « À propos » : **© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.** Licence : tous droits réservés.
+- © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.
+
+---
+
+## PhytoQuant 3.2.0
+
 
 ### Socle 3.0 « Le Carrefour »
 - « Envoyer le chiffrage vers Roseau Gestion » l’envoie directement : Roseau Gestion propose de créer le devis dès son ouverture (ou dans les 20 secondes s’il est ouvert).

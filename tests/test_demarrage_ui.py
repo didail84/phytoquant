@@ -38,3 +38,16 @@ def test_mention_de_propriete_en_bas_de_la_fenetre():
     assert lab.text() == "© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite."
     w.close()
     app.processEvents()
+
+
+def test_menu_partager_envoyer_imprimer_numeriser_documents():
+    from phytoquant.ui import main_window as MW
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    w = MW.FenetrePrincipale()
+    menus = {a.text().replace("&", ""): a.menu() for a in w.menuBar().actions() if a.menu()}
+    assert "Partager" in menus
+    textes = " ".join(a.text() for a in menus["Partager"].actions())
+    for mot in ("Envoyer", "Imprimer", "PDF", "Numériser", "Documents"):
+        assert mot in textes
+    w.close()
+    app.processEvents()

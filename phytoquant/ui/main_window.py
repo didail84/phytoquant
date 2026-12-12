@@ -303,6 +303,8 @@ class FenetrePrincipale(QMainWindow):
         me.addAction(self._action("Valeurs par défaut", self.defauts))
         ma = self.menuBar().addMenu("Affichage")
         ma.addAction(self._action("Ajuster le plan à la fenêtre", self.editeur.ajuster, "Ctrl+0"))
+        from . import partage_qt
+        partage_qt.ajouter_menu(self, "PhytoQuant", imprimer_raccourci=False)
         mh = self.menuBar().addMenu("Aide")
         mh.addAction(self._action("Ouvrir le dossier de mes données", self.ouvrir_dossier_donnees))
         mh.addAction(self._action("Rechercher une mise à jour", self.verifier_maj))

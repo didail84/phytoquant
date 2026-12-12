@@ -34,3 +34,5 @@ Suite **Chantier**. Dépôt : `didail84/phytoquant`.
 
 ## Propriété (2026-12-11)
 - Mention « © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite. » en bas de la fenêtre (barre d'état) et dans « À propos » — socle 3.2.0 pour les logiciels JavaScript, étiquette permanente de la barre d'état pour les logiciels Python. Licence : tous droits réservés (fichier `LICENSE`, `"license": "UNLICENSED"`), validé par Didier le 11/12/2026.
+
+- 2026-12-12 — **3.3.0** : menu « Partager » (module commun partage_qt.py : WhatsApp, mail .eml, impression, PDF de l’écran, numérisation, pièces jointes, contacts communs Documents/Didail/contacts.json).
