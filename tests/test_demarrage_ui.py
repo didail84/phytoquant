@@ -44,9 +44,9 @@ def test_menu_partager_envoyer_imprimer_numeriser_documents():
     from phytoquant.ui import main_window as MW
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     w = MW.FenetrePrincipale()
-    menus = {a.text().replace("&", ""): a.menu() for a in w.menuBar().actions() if a.menu()}
-    assert "Partager" in menus
-    textes = " ".join(a.text() for a in menus["Partager"].actions())
+    menus = [m for m in w.menuBar().findChildren(QtWidgets.QMenu) if m.title().replace("&", "") == "Partager"]
+    assert menus
+    textes = " ".join(a.text() for a in menus[0].actions())
     for mot in ("Envoyer", "Imprimer", "PDF", "Numériser", "Documents"):
         assert mot in textes
     w.close()
